@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F5F1E9;
+  --color-charcoal: #20201E;
+  --color-walnut: #725039;
+  --color-beige: #D9C8B1;
+  --color-bronze: #A9855A;
+  --color-stone: #E8E2D8;
+  --color-dark-brown: #33261F;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F5F1E9;
+  --fg: #20201E;
+  --muted: #5F5850;
+  --walnut: #725039;
+  --bronze: #A9855A;
+  --beige: #D9C8B1;
+  --stone: #E8E2D8;
+  --dark-brown: #33261F;
+  --line: rgba(32, 32, 30, 0.12);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #725039;
+  color: #F5F1E9;
+}
+
+/* Editorial underline hover link */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Subtle architectural grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(32, 32, 30, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars on horizontal editorial tracks while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid #A9855A;
+  outline-offset: 2px;
+}
