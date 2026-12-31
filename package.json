@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "@google/genai": "^1.4.0",
     "@react-three/drei": "^10.1.2",
     "@react-three/fiber": "^9.1.2",
